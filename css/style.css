@@ -145,14 +145,14 @@ nav .brand {
 }
 .hero .mark {
   width: 150px;
-  height: 192px;
+  height: 220px;
   color: var(--fg);
   filter: drop-shadow(0 0 40px #5294e266);
 }
 .rings {
   position: absolute;
   left: 50%;
-  top: 176px;
+  top: 190px;
   translate: -50% -50%;
   pointer-events: none;
 }
