@@ -4,10 +4,10 @@ Força e simplicidade. Debian unstable (sid) com XFCE, tema Arc-Dark e ícones P
 
 ## Baixar
 
-[**agbara-linux-amd64.hybrid.iso**](https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.12/agbara-linux-amd64.hybrid.iso) · versão 2026.12.12 · 64 bits
+[**agbara-linux-amd64.hybrid.iso**](https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.12-2/agbara-linux-amd64.hybrid.iso) · 2º versão 2026.12.12 · 64 bits
 
 ```
-SHA-256: f76b25b71e6850f0b3a999f2cfb2f638b5306b8eadaf54ea4aae7362768a729b
+SHA-256: 1dfedacc1c05beb4e4d5128e76fc68554e61f732f09885d017784d52df5fefd1
 ```
 
 ## Instalar
@@ -15,7 +15,7 @@ SHA-256: f76b25b71e6850f0b3a999f2cfb2f638b5306b8eadaf54ea4aae7362768a729b
 Confira o arquivo:
 
 ```bash
-echo "f76b25b71e6850f0b3a999f2cfb2f638b5306b8eadaf54ea4aae7362768a729b  agbara-linux-amd64.hybrid.iso" | sha256sum -c
+echo "1dfedacc1c05beb4e4d5128e76fc68554e61f732f09885d017784d52df5fefd1  agbara-linux-amd64.hybrid.iso" | sha256sum -c
 ```
 
 Grave no pendrive, trocando `/dev/sdX` pelo dispositivo certo (veja com `lsblk`). **Tudo nele será apagado.**
