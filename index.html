@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agbara Linux — Força e simplicidade</title>
+    <meta
+      name="claude:search"
+      content="Site da Agbara Linux, distribuição baseada no Debian unstable com XFCE, tema Arc-Dark e ícones Papirus Nord. Apresenta capturas, o desktop com um lançador interativo, os atalhos e como gravar a ISO. Visual escuro em azul."
+    />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="axe" viewBox="0 0 100 128">
+        <path
+          fill="currentColor"
+          d="M50 2l7 15h-4v26l34-21q14 29 0 57L53 63v59a3 3 0 01-6 0V63L13 79q-14-28 0-57l34 21V17h-4z"
+        />
+      </symbol>
+    </svg>
+
+    <nav>
+      <div class="w">
+        <a class="brand" href="#topo"
+          ><svg width="17" height="22"><use href="#axe" /></svg>Agbara Linux</a
+        ><a href="#capturas">Capturas</a><a href="#desktop">Desktop</a><a href="#sid">Base</a
+        ><a href="#baixar">Baixar</a>
+      </div>
+    </nav>
+    <header class="hero" id="topo">
+      <svg class="rings" width="640" height="640" fill="none" stroke="#5294e2" aria-hidden="true">
+        <circle cx="320" cy="320" r="150" opacity=".35" />
+        <circle cx="320" cy="320" r="225" opacity=".2" />
+        <circle cx="320" cy="320" r="305" opacity=".1" />
+      </svg>
+      <div class="w hero-content">
+        <svg class="mark" aria-hidden="true"><use href="#axe" /></svg>
+        <h1>Agbara <b>Linux</b></h1>
+        <p>Força e simplicidade. Debian unstable com XFCE, pronto para usar.</p>
+        <a class="btn p" href="#baixar">Baixar</a
+        ><a class="btn" href="#desktop">Conhecer o desktop</a>
+        <div class="facts">
+          <span>Base: Debian unstable (sid)</span><span>amd64</span><span>XFCE 4.20 · X11</span
+          ><span>Linux 7.3.8+deb14</span><span>Build de 12/12/2026</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="capturas">
+      <div class="w">
+        <h2>Veja a Agbara rodando</h2>
+        <p class="lead">
+          Capturas reais do sistema. Deslize, use as setas ou as miniaturas. Toque na imagem para
+          ampliar.
+        </p>
+        <div
+          class="car"
+          role="region"
+          aria-roledescription="carrossel"
+          aria-label="Capturas da Agbara"
+        >
+          <div class="stage">
+            <div class="shots">
+              <figure>
+                <button type="button" aria-label="Ampliar: Área de trabalho">
+                  <img
+                    src="img/desktop.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Área de trabalho da Agbara com ícones e painel inferior"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" aria-label="Ampliar: Terminal e fastfetch">
+                  <img
+                    src="img/terminal.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Terminal XFCE exibindo o fastfetch"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" aria-label="Ampliar: Sobre o sistema">
+                  <img
+                    src="img/sobre.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Janela Sobre o XFCE com os dados da Agbara"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" aria-label="Ampliar: Instalador: boas-vindas">
+                  <img
+                    src="img/instalador-boas-vindas.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Tela de boas-vindas do Calamares"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" aria-label="Ampliar: Instalador: instalando">
+                  <img
+                    src="img/instalador-copiando.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Calamares copiando o sistema"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" aria-label="Ampliar: Instalador: registro">
+                  <img
+                    src="img/instalador-registro.jpg"
+                    width="1440"
+                    height="900"
+                    alt="Calamares com o registro da instalação aberto"
+                  />
+                </button>
+              </figure>
+            </div>
+            <button type="button" class="nav prev" aria-label="Captura anterior">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg></button
+            ><button type="button" class="nav next" aria-label="Próxima captura">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div class="cap" aria-live="polite">
+            <span id="ctitle">Área de trabalho</span><span id="ccount">1 / 6</span>
+          </div>
+          <div class="thumbs">
+            <button type="button" aria-label="Área de trabalho" aria-current="true">
+              <img alt="" /></button
+            ><button type="button" aria-label="Terminal e fastfetch" aria-current="false">
+              <img alt="" /></button
+            ><button type="button" aria-label="Sobre o sistema" aria-current="false">
+              <img alt="" /></button
+            ><button type="button" aria-label="Instalador: boas-vindas" aria-current="false">
+              <img alt="" /></button
+            ><button type="button" aria-label="Instalador: instalando" aria-current="false">
+              <img alt="" /></button
+            ><button type="button" aria-label="Instalador: registro" aria-current="false">
+              <img alt="" />
+            </button>
+          </div>
+        </div>
+        <div class="nums">
+          <div class="card"><b>963 MiB</b>de memória em uso</div>
+          <div class="card"><b>3,78 GiB</b>ocupados em disco</div>
+          <div class="card"><b>743</b>pacotes instalados</div>
+        </div>
+        <p class="lead note">
+          Medidos com o fastfetch em uma máquina virtual QEMU (i5-8500T, 7,7 GiB de RAM), 2 minutos
+          após o início. Não são requisitos mínimos.
+        </p>
+      </div>
+    </section>
+    <dialog id="zoom" aria-label="Captura ampliada"><img alt="" /></dialog>
+
+    <section id="desktop">
+      <div class="w">
+        <h2>Tudo a um atalho de distância</h2>
+        <p class="lead">
+          Experimente o lançador: digite para filtrar, use as setas e Enter. No sistema, ele abre
+          com <kbd>Super</kbd> + <kbd>D</kbd>.
+        </p>
+        <div class="screen">
+          <div class="panel">
+            <button id="tog" aria-expanded="true">Aplicativos</button><span>Demonstração</span>
+          </div>
+          <div class="launch" id="launch">
+            <input
+              id="q"
+              placeholder="Pesquisar..."
+              aria-label="Pesquisar aplicativos"
+              autocomplete="off"
+            />
+            <ul id="list"></ul>
+          </div>
+        </div>
+        <div id="msg" aria-live="polite"></div>
+        <div class="grid features">
+          <div class="card">
+            <h3>XFCE</h3>
+            <p>
+              Ambiente leve e rápido, que sai da frente e deixa o computador para os seus programas.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Arc-Dark</h3>
+            <p>Um tema escuro coeso, com a mesma paleta do login ao terminal.</p>
+          </div>
+          <div class="card">
+            <h3>Papirus Nord</h3>
+            <p>Ícones nítidos em tons frios, que combinam com o restante do visual.</p>
+          </div>
+          <div class="card">
+            <h3>Flatpak e Flathub</h3>
+            <p>Já configurados. Para instalar um aplicativo:</p>
+            <pre>flatpak install flathub &lt;id&gt;</pre>
+          </div>
+        </div>
+        <div class="sw">
+          <div class="c1">#2f343f</div>
+          <div class="c2">#383c4a</div>
+          <div class="c3">#404552</div>
+          <div class="c4">#5294e2</div>
+          <div class="c5">#d3dae3</div>
+        </div>
+        <p>
+          <kbd>Super</kbd> + <kbd>D</kbd> lançador &nbsp; <kbd>Alt</kbd> + <kbd>F2</kbd> executar
+          comando &nbsp; <kbd>Super</kbd> + <kbd>Tab</kbd> alternar janelas
+        </p>
+      </div>
+    </section>
+
+    <section id="sid">
+      <div class="w">
+        <h2>Feita sobre o Debian unstable</h2>
+        <p class="lead">
+          O sid é contínuo: os pacotes chegam cedo e não há versões fechadas. Em troca, uma
+          atualização pode ocasionalmente quebrar algo. A Agbara é para quem aceita cuidar disso.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Leia antes de confirmar</h3>
+            <p>Se o apt propuser remover muitos pacotes, cancele e tente novamente mais tarde.</p>
+            <pre>
+sudo apt update
+sudo apt full-upgrade</pre>
+          </div>
+          <div class="card">
+            <h3>Veja bugs conhecidos</h3>
+            <p>O apt-listbugs avisa sobre falhas graves antes da instalação.</p>
+            <pre>sudo apt install apt-listbugs</pre>
+          </div>
+          <div class="card">
+            <h3>Tenha um caminho de volta</h3>
+            <p>Guarde cópias dos seus arquivos e mantenha o pendrive live por perto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="baixar" class="alt">
+      <div class="w">
+        <h2>Baixar e gravar</h2>
+        <p class="lead">Versão 2026.12.12 para computadores de 64 bits (amd64). Depois de baixar, confira o arquivo com a soma abaixo.</p>
+        <p class="download">
+          <a class="btn p" href="https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.12/agbara-linux-amd64.hybrid.iso">Baixar a ISO</a>
+          <a class="btn" href="https://github.com/ogoncas/agbara-linux/releases/tag/v2026.12.12">Ver no GitHub</a>
+        </p>
+        <div class="card sum">
+          <h3>SHA-256</h3>
+          <p><code>agbara-linux-amd64.hybrid.iso</code></p>
+          <pre id="hash">f76b25b71e6850f0b3a999f2cfb2f638b5306b8eadaf54ea4aae7362768a729b</pre>
+          <button type="button" class="btn" id="copiar">Copiar soma</button>
+          <span id="copiado" role="status"></span>
+        </div>
+        <div class="grid grid-wide">
+          <div class="card">
+            <h3>1. Confira o arquivo</h3>
+            <p>Na pasta da ISO, o comando deve responder OK.</p>
+            <pre>echo "f76b25b71e6850f0b3a999f2cfb2f638b5306b8eadaf54ea4aae7362768a729b  agbara-linux-amd64.hybrid.iso" | sha256sum -c</pre>
+          </div>
+          <div class="card">
+            <h3>2. Grave no pendrive</h3>
+            <p>
+              Troque <code>/dev/sdX</code> pelo seu pendrive (confira com <code>lsblk</code>). Tudo
+              nele será apagado.
+            </p>
+            <pre>sudo dd if=agbara-linux-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="w">
+        <p><b>Agbara</b> vem do iorubá e remete a força.</p>
+        <p>
+          Projeto independente, baseado no Debian e sem vínculo oficial com o Projeto Debian. Debian
+          é marca registrada da Software in the Public Interest, Inc.
+        </p>
+      </div>
+    </footer>
+    <script src="js/lancador.js"></script>
+    <script src="js/capturas.js"></script>
+    <script src="js/copiar.js"></script>
+  </body>
+</html>
