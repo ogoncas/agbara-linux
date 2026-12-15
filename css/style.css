@@ -506,3 +506,73 @@ footer b {
 .download {
   margin: -12px -6px 24px;
 }
+
+/* ===== Correções por build ===== */
+.log {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+.build {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.build summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.build summary::-webkit-details-marker {
+  display: none;
+}
+.build summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--mut);
+  border-bottom: 2px solid var(--mut);
+  rotate: -45deg;
+  transition: rotate 0.2s;
+}
+.build[open] summary::before {
+  rotate: 45deg;
+}
+.build .date {
+  color: var(--mut);
+  font-size: 14px;
+}
+.build .count {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 2px 12px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.build .count.has {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.build ul {
+  list-style: none;
+  padding: 0 18px 16px 36px;
+  display: grid;
+  gap: 12px;
+}
+.build li strong {
+  display: block;
+}
+.build li span {
+  color: var(--mut);
+  font-size: 15px;
+}
+.build .none {
+  padding: 0 18px 16px 36px;
+  color: var(--mut);
+  font-size: 15px;
+}
