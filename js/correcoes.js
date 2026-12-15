@@ -5,10 +5,12 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.15", data: "15/12/2026", correcoes: [
+      { titulo: "Calamares trava com SSD externo FAT32 na sessão live", detalhe: "Corrigido falso travamento do Calamares com SSD externo FAT32 conectado na sessão live ao interceptar chamadas fsck.fat -n -v sem timeout do kpmcore." },
+    ] },
     { versao: "2026.12.13", data: "13/12/2026", correcoes: [] },
     { versao: "2026.12.12-3", data: "12/12/2026", correcoes: [] },
     { versao: "2026.12.12-2", data: "12/12/2026", correcoes: [] },
-    { versao: "2026.12.12", data: "12/12/2026", correcoes: [] },
   ];
 
   const log = document.getElementById("log");
