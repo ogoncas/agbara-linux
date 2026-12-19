@@ -5,6 +5,11 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.19-2", data: "19/12/2026", correcoes: [
+      { titulo: "Celulares Android e pastas de rede não abriam no gerenciador de arquivos", detalhe: "Inclui gvfs-backends, gvfs-fuse, mtp-tools, go-mtpfs e libmtp-runtime, permitindo acessar celulares por MTP e pastas de rede pelo Thunar." },
+      { titulo: "Pendrives e HDs exFAT e NTFS sem suporte completo", detalhe: "Inclui exfatprogs e ntfs-3g para formatar, reparar e gravar em discos exFAT e NTFS. A desativação do scan NTFS do instalador agora vale só na sessão live, e o sistema instalado mantém o ntfsinfo normal." },
+      { titulo: "Teclado e fonte do console (TTY) fora do padrão", detalhe: "Inclui o console-setup para aplicar o layout de teclado e a fonte do sistema também nos terminais de texto." },
+    ] },
     { versao: "2026.12.19", data: "19/12/2026", correcoes: [
       { titulo: "Wi-Fi não funcionava na sessão live", detalhe: "Inclui wpasupplicant e wireless-regdb na ISO, que antes ficavam de fora porque o NetworkManager só os recomenda e a build não instala recomendações." },
       { titulo: "Instalação não iniciava com Secure Boot ligado", detalhe: "Adiciona shim-signed e grub-efi-amd64-signed ao sistema instalado, permitindo instalar e iniciar com Secure Boot ativado." },
