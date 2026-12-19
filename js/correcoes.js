@@ -5,6 +5,17 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.19", data: "19/12/2026", correcoes: [
+      { titulo: "Wi-Fi não funcionava na sessão live", detalhe: "Inclui wpasupplicant e wireless-regdb na ISO, que antes ficavam de fora porque o NetworkManager só os recomenda e a build não instala recomendações." },
+      { titulo: "Instalação não iniciava com Secure Boot ligado", detalhe: "Adiciona shim-signed e grub-efi-amd64-signed ao sistema instalado, permitindo instalar e iniciar com Secure Boot ativado." },
+      { titulo: "Wallpaper sumia depois de instalar os drivers NVIDIA", detalhe: "O driver proprietário renomeia as saídas de vídeo (DP-0, HDMI-0, DVI-D-0). Os nomes foram adicionados à configuração padrão, e o script de reparo agora aguarda o xfdesktop e o xrandr ficarem prontos." },
+      { titulo: "Calamares podia continuar instalado após o primeiro boot", detalhe: "A limpeza do primeiro boot agora espera o apt liberar o bloqueio e só se desativa quando conclui com sucesso. Se falhar, tenta de novo no boot seguinte." },
+      { titulo: "Alt+Tab não funcionava", detalhe: "Restaura o Alt+Tab nativo do xfwm4. Apenas o Super+Tab foi movido para o Rofi, para listar janelas." },
+      { titulo: "Dual boot não aparecia no menu do GRUB", detalhe: "Ativa o os-prober, que vem desativado por padrão no GRUB atual, para detectar outros sistemas instalados." },
+      { titulo: "Lista de usuários sumia da tela de login após atualizações", detalhe: "A opção foi movida para a configuração do Agbara, em vez de editar um arquivo do pacote do LightDM, que as atualizações sobrescreviam." },
+      { titulo: "Logo do Debian voltava após atualizações", detalhe: "As logos do Agbara são reaplicadas automaticamente quando uma atualização trouxer os ícones do Debian de volta." },
+      { titulo: "Pacotes essenciais ausentes", detalhe: "Inclui microcode AMD e Intel, fontes Liberation e emoji colorido (sites e Chromium), nano, less e x11-xserver-utils." },
+    ] },
     { versao: "2026.12.15-2", data: "15/12/2026", correcoes: [
       { titulo: "LightDM demora no 1º boot", detalhe: "Move dpkg/autoremove do agbara-postinstall para serviço em 2ª fase com atraso e baixa prioridade, liberando o LightDM." },
       { titulo: "Atalhos Tab conflitam no XFCE", detalhe: "Ativa override nos atalhos do xfwm4 e remove Alt+Tab, Alt+Shift+Tab e Super+Tab para não conflitar com o Rofi." },
@@ -12,8 +23,6 @@
     { versao: "2026.12.15", data: "15/12/2026", correcoes: [
       { titulo: "Calamares trava com SSD externo FAT32 na sessão live", detalhe: "Corrigido falso travamento do Calamares com SSD externo FAT32 conectado na sessão live ao interceptar chamadas fsck.fat -n -v sem timeout do kpmcore." },
     ] },
-    { versao: "2026.12.13", data: "13/12/2026", correcoes: [] },
-    { versao: "2026.12.12-3", data: "12/12/2026", correcoes: [] },
   ];
 
   const log = document.getElementById("log");
