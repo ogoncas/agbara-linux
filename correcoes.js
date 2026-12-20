@@ -6,6 +6,15 @@
 
   const BUILDS = [
     { versao: "2026.12.20-2", data: "20/12/2026", correcoes: [
+      { titulo: "Painel XFCE reorganizado com novo layout e tamanho fixo", detalhe: "Painel e bandeja configurados com ícones fixos de 21 px (tamanho automático desligado, linha única, itens visíveis por padrão e sem ícones quadrados ou simbólicos). Relógio exibe apenas a hora (%R), mantendo a data no tooltip. Nova ordem: Menu Moderno, separador tipo alça, Docklike, separador expansível transparente, bandeja, separador transparente, PulseAudio, Notificações, Relógio e separador transparente final." },
+      { titulo: "Tasklist padrão substituído pelo Docklike", detalhe: "Adiciona xfce4-docklike-plugin (v0.5.1) e remove o tasklist padrão. Configurado via docklike-3.rc no skel com botão do meio em 'Fechar tudo', indicadores em retângulos com posição automática, cor do tema desligada (ativo #99c1f1, inativo #c0bfbc) e todas as caixas desmarcadas." },
+      { titulo: "Logo do Debian ainda podia voltar após atualizações", detalhe: "O agbara-apply-logos usava find -newer, que perdia arquivos cuja data de modificação era preservada pelo dpkg. Trocado por -cnewer para detectar qualquer logo substituída após o logos.stamp." },
+      { titulo: "Parâmetros de boot não eram reaproveitados no bootloader", detalhe: "O hook 9100-agbara-bootloader agora lê a linha linux tanto em boot/grub/grub.cfg quanto em live.cfg (mantendo o fallback DEFAULT_APPEND) e seleciona o kernel mais recente via sort -V | tail -n1." },
+      { titulo: "Download da chave do repositório APT mais robusto", detalhe: "Em 0050-agbara-apt-repo, substitui o pipe curl | gpg (sem pipefail no sh) por arquivo temporário e faz o hook falhar se a conversão gerar arquivo vazio." },
+      { titulo: "Firmwares de rede adicionados explicitamente", detalhe: "Inclui firmware-realtek, firmware-iwlwifi, firmware-atheros, firmware-brcm80211 e firmware-mediatek na lista de pacotes (placas Broadcom antigas que usam driver wl ainda requerem broadcom-sta-dkms, não incluído)." },
+      { titulo: "Versão do papirus-folders fixada", detalhe: "Fixado na tag v1.14.0 (commit 0f838ee), com suporte à troca de versão pela variável PAPIRUS_FOLDERS_REF." },
+      { titulo: "Conffiles do sistema preservados contra conflitos em upgrades", detalhe: "initramfs.conf trocado por conf.d/agbara-keymap.conf (KEYMAP=y, mantendo MODULES=most e COMPRESS=zstd); lista /etc/initramfs-tools/modules movida para /usr/share/initramfs-tools/modules.d/agbara; novo hook 0940-divert-conffiles usa dpkg-divert (.distrib) para lightdm-gtk-greeter.conf e xfce4-desktop.xml." },
+      { titulo: "Limpeza de build e hooks obsoletos", detalhe: "Remove o bloco agbara-iso-report de build.sh, o hook 9997 e as respectivas entradas do .gitignore." },
     ] },
     { versao: "2026.12.20", data: "20/12/2026", correcoes: [
     ] },
