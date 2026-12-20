@@ -5,6 +5,8 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.20", data: "20/12/2026", correcoes: [
+    ] },
     { versao: "2026.12.19-2", data: "19/12/2026", correcoes: [
       { titulo: "Celulares Android e pastas de rede não abriam no gerenciador de arquivos", detalhe: "Inclui gvfs-backends, gvfs-fuse, mtp-tools, go-mtpfs e libmtp-runtime, permitindo acessar celulares por MTP e pastas de rede pelo Thunar." },
       { titulo: "Pendrives e HDs exFAT e NTFS sem suporte completo", detalhe: "Inclui exfatprogs e ntfs-3g para formatar, reparar e gravar em discos exFAT e NTFS. A desativação do scan NTFS do instalador agora vale só na sessão live, e o sistema instalado mantém o ntfsinfo normal." },

@@ -6,12 +6,13 @@
     <title>Agbara Linux — Força e simplicidade</title>
     <meta
       name="claude:search"
-      content="Site da Agbara Linux, distribuição baseada no Debian unstable com XFCE, tema Arc-Dark e ícones Papirus Nord. Apresenta capturas, o desktop com um lançador interativo, os atalhos e como gravar a ISO. Visual escuro em azul."
+      content="Site da Agbara Linux, distribuição baseada no Debian unstable com XFCE, tema Arc-Dark e ícones Papirus Nord. Apresenta capturas, o desktop com um lançador interativo, a loja de aplicativos, o que vem incluído, os atalhos e como gravar a ISO. Visual escuro em azul."
     />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/loja.css" />
   </head>
   <body>
     <svg class="sprite" aria-hidden="true">
@@ -22,7 +23,7 @@
       <div class="w">
         <a class="brand" href="#topo"
           ><svg width="10" height="24"><use href="#logo" /></svg>Agbara Linux</a
-        ><a href="#capturas">Capturas</a><a href="#desktop">Desktop</a><a href="#sid">Base</a
+        ><a href="#capturas">Capturas</a><a href="#desktop">Desktop</a><a href="#loja">Loja</a><a href="#sid">Base</a
         ><a href="#correcoes">Correções</a><a href="#baixar">Baixar</a>
       </div>
     </nav>
@@ -40,7 +41,7 @@
         ><a class="btn" href="#desktop">Conhecer o desktop</a>
         <div class="facts">
           <span>Base: Debian unstable (sid)</span><span>amd64</span><span>XFCE 4.20 · X11</span
-          ><span>Linux 7.3.9+deb14</span><span>Build de 19/12/2026</span>
+          ><span>Linux 7.3.9+deb14</span><span>Build de 20/12/2026</span>
         </div>
       </div>
     </header>
@@ -227,6 +228,81 @@
       </div>
     </section>
 
+    <section id="loja">
+      <div class="w">
+        <h2>Loja de Aplicativos</h2>
+        <p class="lead">
+          Instale programas sem abrir o terminal. A loja do sistema reúne apps do Flathub e dos
+          repositórios Debian em uma lista só, e foi feita para o dia a dia no Debian unstable.
+        </p>
+        <div class="store">
+          <div class="tabs" role="tablist" aria-label="Telas da loja"><button type="button" role="tab" id="tab-catalogo" aria-controls="pn-catalogo" aria-selected="true" tabindex="0">Catálogo</button><button type="button" role="tab" id="tab-instalados" aria-controls="pn-instalados" aria-selected="false" tabindex="-1">Instalados</button><button type="button" role="tab" id="tab-atualizacoes" aria-controls="pn-atualizacoes" aria-selected="false" tabindex="-1">Atualizações</button><button type="button" role="tab" id="tab-configuracoes" aria-controls="pn-configuracoes" aria-selected="false" tabindex="-1">Configurações</button></div>
+          <figure role="tabpanel" id="pn-catalogo" aria-labelledby="tab-catalogo"><img src="img/loja-catalogo.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Todos os apps" loading="lazy"><figcaption>Flathub e Debian na mesma lista, com busca, categorias e filtro por fonte. A captura mostra 6262 apps.</figcaption></figure><figure role="tabpanel" id="pn-instalados" aria-labelledby="tab-instalados" hidden><img src="img/loja-instalados.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Apps instalados" loading="lazy"><figcaption>Os programas Debian e Flatpak que já estão no sistema, com o botão Remover. Remoções que arrastam outros pacotes pedem confirmação.</figcaption></figure><figure role="tabpanel" id="pn-atualizacoes" aria-labelledby="tab-atualizacoes" hidden><img src="img/loja-atualizacoes.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Atualizações" loading="lazy"><figcaption>Sistema e Flatpaks em uma página só. Mostra o que muda antes de aplicar, avisa quando é preciso reiniciar e tem a área de drivers NVIDIA.</figcaption></figure><figure role="tabpanel" id="pn-configuracoes" aria-labelledby="tab-configuracoes" hidden><img src="img/loja-configuracoes.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Configurações" loading="lazy"><figcaption>Ative o Flathub, adicione ou remova repositórios Flatpak, escolha o idioma e ligue o modo seguro das atualizações.</figcaption></figure>
+        </div>
+        <div class="grid store-cards">
+          <div class="card">
+            <h3>Atualizações com salvaguarda</h3>
+            <p>
+              Antes de atualizar, a loja simula tudo e mostra o plano. Se o plano removeria algo
+              essencial, como o desktop, o login, o boot ou o kernel em uso, ela bloqueia e oferece
+              só a atualização segura, que nunca remove pacotes.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Aviso de reinício</h3>
+            <p>
+              Uma faixa amarela avisa quando o sistema pede reinício ou quando há um kernel mais
+              novo instalado. A loja nunca reinicia o computador sozinha.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Driver NVIDIA</h3>
+            <p>
+              Em computadores com placa NVIDIA, a loja instala o driver proprietário e, com Secure
+              Boot ativo, ajuda a cadastrar a chave de assinatura do módulo.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Arquivos .deb</h3>
+            <p>
+              Abra um <code>.deb</code> com a loja para ver nome, versão e dependências e instalar
+              com um clique. As dependências vêm dos repositórios.
+            </p>
+          </div>
+        </div>
+        <p class="lead note">
+          Instalar e remover pacotes Debian pede a sua senha. Atalhos: <kbd>Ctrl</kbd> + <kbd>F</kbd>
+          busca, <kbd>F5</kbd> atualiza os catálogos e <kbd>Ctrl</kbd> + <kbd>,</kbd> abre as
+          configurações.
+        </p>
+      </div>
+    </section>
+
+    <section id="sistema" class="alt">
+      <div class="w">
+        <h2>Já vem incluído</h2>
+        <p class="lead">O que a Agbara entrega pronto, para você não precisar montar depois.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Menu moderno</h3>
+            <p>O painel usa o <code>xfce4-modern-menu</code>, como alternativa moderna ao Whisker Menu.</p>
+          </div>
+          <div class="card">
+            <h3>Secure Boot</h3>
+            <p>Inicia com o shim e o GRUB assinados, sem desativar o Secure Boot.</p>
+          </div>
+          <div class="card">
+            <h3>Dual boot</h3>
+            <p>O GRUB detecta outros sistemas instalados e os coloca no menu de inicialização.</p>
+          </div>
+          <div class="card">
+            <h3>Fontes completas</h3>
+            <p>Liberation e Noto Color Emoji, para documentos e sites aparecerem como esperado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="sid">
       <div class="w">
         <h2>Feita sobre o Debian unstable</h2>
@@ -269,15 +345,15 @@ sudo apt full-upgrade</pre>
     <section id="baixar" class="alt">
       <div class="w">
         <h2>Baixar e gravar</h2>
-        <p class="lead">Versão 2026.12.19-2 para computadores de 64 bits (amd64), com 1,9 GB. Depois de baixar, confira o arquivo com a soma abaixo.</p>
+        <p class="lead">Versão 2026.12.20 para computadores de 64 bits (amd64), com 1,85 GB. Depois de baixar, confira o arquivo com a soma abaixo.</p>
         <p class="download">
-          <a class="btn p" href="https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.19-2/agbara-linux-amd64.hybrid.iso">Baixar a ISO</a>
+          <a class="btn p" href="https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.20/agbara-linux-amd64.hybrid.iso">Baixar a ISO</a>
           <a class="btn" href="https://github.com/ogoncas/agbara-linux/releases/latest">Ver no GitHub</a>
         </p>
         <div class="card sum">
           <h3>SHA-256</h3>
           <p><code>agbara-linux-amd64.hybrid.iso</code></p>
-          <pre id="hash">c060c0c88014c2f88c5dcee16ac3066e3b924f5e2594bb8b95346f4483c22d02</pre>
+          <pre id="hash">6cd7befdc0efff4df16f7c21dda2325e2bae1939019c3572cd1635f9dca12125</pre>
           <button type="button" class="btn" id="copiar">Copiar soma</button>
           <span id="copiado" role="status"></span>
         </div>
@@ -285,7 +361,7 @@ sudo apt full-upgrade</pre>
           <div class="card">
             <h3>1. Confira o arquivo</h3>
             <p>Na pasta da ISO, o comando deve responder OK.</p>
-            <pre>echo "c060c0c88014c2f88c5dcee16ac3066e3b924f5e2594bb8b95346f4483c22d02  agbara-linux-amd64.hybrid.iso" | sha256sum -c</pre>
+            <pre>echo "6cd7befdc0efff4df16f7c21dda2325e2bae1939019c3572cd1635f9dca12125  agbara-linux-amd64.hybrid.iso" | sha256sum -c</pre>
           </div>
           <div class="card">
             <h3>2. Grave no pendrive</h3>
@@ -311,6 +387,7 @@ sudo apt full-upgrade</pre>
     <script src="js/lancador.js"></script>
     <script src="js/capturas.js"></script>
     <script src="js/correcoes.js"></script>
+    <script src="js/loja.js"></script>
     <script src="js/copiar.js"></script>
   </body>
 </html>

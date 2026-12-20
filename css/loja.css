@@ -1,0 +1,48 @@
+/* ===== Loja de Aplicativos e itens incluídos ===== */
+.store {
+  max-width: 1008px;
+  margin: 8px auto 0;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.tabs button {
+  flex: none;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.tabs button:hover {
+  color: var(--fg);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #14202f;
+  font-weight: 700;
+}
+.store figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px #0006;
+}
+.store figcaption {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 12px 2px 0;
+}
+.store-cards {
+  margin-top: 28px;
+}
