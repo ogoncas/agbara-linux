@@ -1,393 +1,479 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Agbara Linux — Força e simplicidade</title>
-    <meta
-      name="claude:search"
-      content="Site da Agbara Linux, distribuição baseada no Debian unstable com XFCE, tema Arc-Dark e ícones Papirus Nord. Apresenta capturas, o desktop com um lançador interativo, a loja de aplicativos, o que vem incluído, os atalhos e como gravar a ISO. Visual escuro em azul."
-    />
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/loja.css" />
-  </head>
-  <body>
-    <svg class="sprite" aria-hidden="true">
-      <symbol id="logo" viewBox="82 14 92 226"><g fill="currentColor"><path fill-rule="evenodd" d="M110 34 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z M118 34 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z"/><rect x="124" y="48" width="8" height="190" rx="4"/><path d="M114 65 A30 19 0 0 0 114 103 Z"/><path d="M142 65 A30 19 0 0 1 142 103 Z"/><path d="M114 109 A30 19 0 0 0 114 147 Z"/><path d="M142 109 A30 19 0 0 1 142 147 Z"/><path d="M114 153 A30 19 0 0 0 114 191 Z"/><path d="M142 153 A30 19 0 0 1 142 191 Z"/><path d="M114 197 A30 19 0 0 0 114 235 Z"/><path d="M142 197 A30 19 0 0 1 142 235 Z"/></g></symbol>
-    </svg>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agbara Linux — Força e simplicidade</title>
+<meta name="description" content="Agbara Linux é uma distribuição baseada em Debian com XFCE enxuto, tema Arc-Dark, Flatpak configurado e instalador Calamares. Em português, pronta para usar.">
+<meta name="theme-color" content="#2f343f">
+<meta property="og:title" content="Agbara Linux">
+<meta property="og:description" content="Força e simplicidade. Debian, XFCE, Arc-Dark e Flathub, prontos desde o primeiro boot.">
+<meta property="og:image" content="images/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #2f343f;
+    --bg-alt: #383c4a;
+    --bg-deep: #262a33;
+    --line: #444a58;
+    --fg: #d3dae3;
+    --fg-dim: #8f96a3;
+    --accent: #5294e2;
+    --accent-hover: #6aa5ec;
+    --radius: 10px;
+    --max: 1080px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    <nav>
-      <div class="w">
-        <a class="brand" href="#topo"
-          ><svg width="10" height="24"><use href="#logo" /></svg>Agbara Linux</a
-        ><a href="#capturas">Capturas</a><a href="#desktop">Desktop</a><a href="#loja">Loja</a><a href="#sid">Base</a
-        ><a href="#correcoes">Correções</a><a href="#baixar">Baixar</a>
-      </div>
+  /* Navegação */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(47, 52, 63, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; letter-spacing: .2px; }
+  .brand:hover { color: #fff; }
+  .brand svg { width: 22px; height: 22px; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--fg-dim); }
+  nav ul a:hover { color: var(--fg); }
+
+  /* Botão hambúrguer (só aparece no mobile) */
+  .menu-btn {
+    display: none; position: relative;
+    width: 44px; height: 44px; margin-right: -10px;
+    background: none; border: 0; border-radius: 8px; cursor: pointer; color: var(--fg);
+  }
+  .menu-btn span {
+    position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px;
+    background: currentColor; transition: transform .25s, opacity .2s, top .25s;
+  }
+  .menu-btn span:nth-child(1) { top: 15px; }
+  .menu-btn span:nth-child(2) { top: 21px; }
+  .menu-btn span:nth-child(3) { top: 27px; }
+  header.open .menu-btn span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  header.open .menu-btn span:nth-child(2) { opacity: 0; }
+  header.open .menu-btn span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+  /* Hero */
+  .hero { text-align: center; padding: 88px 24px 56px; }
+  .hero .mark { width: 96px; height: 96px; margin: 0 auto 28px; }
+  h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin: 0 0 14px; font-weight: 700; letter-spacing: -1px; }
+  h1 b { color: var(--accent); font-weight: 700; }
+  .tagline { font-size: 21px; color: var(--fg-dim); margin: 0 0 20px; }
+  .lead { max-width: 560px; margin: 0 auto 34px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 24px; border-radius: 8px;
+    font-weight: 600; font-size: 16px; border: 1px solid var(--accent);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+  .btn.ghost { color: var(--fg); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--fg-dim); color: #fff; }
+
+  /* Quadro de captura */
+  .shot {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-deep);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  }
+  .hero-shot { max-width: 920px; margin: 56px auto 0; }
+  .shot a.zoom { display: block; cursor: zoom-in; }
+  .shot a.zoom img { transition: opacity .2s; }
+  .shot a.zoom:hover img { opacity: .88; }
+
+  /* Seções */
+  section { padding: 84px 0; }
+  .alt { background: var(--bg-deep); border-block: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; margin: 0 0 18px; letter-spacing: -.5px; }
+  .intro { max-width: 640px; color: var(--fg-dim); margin: 0 0 48px; }
+
+  /* Sobre */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .about p { margin: 0 0 16px; color: var(--fg-dim); }
+  .about p:first-of-type { color: var(--fg); }
+  .about em { color: var(--fg); font-style: normal; }
+
+  /* Recursos */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .grid > div { background: var(--bg); padding: 28px 26px; }
+  .grid h3 { margin: 0 0 8px; font-size: 17px; }
+  .grid p { margin: 0; font-size: 15px; color: var(--fg-dim); line-height: 1.55; }
+  .grid code { font-size: 13px; }
+
+  /* Telas */
+  .tour { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tour figure { margin: 0; }
+  .tour .shot img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top left; }
+  .tour figcaption { margin-top: 14px; font-size: 15px; color: var(--fg-dim); }
+  .tour figcaption b { display: block; color: var(--fg); font-size: 16px; margin-bottom: 2px; }
+
+  /* Instalar */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: s; margin: 0 0 56px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; }
+  .steps li::before {
+    content: counter(s); display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 600; font-size: 14px; margin-bottom: 14px;
+  }
+  .steps h3 { margin: 0 0 6px; font-size: 17px; }
+  .steps p { margin: 0; font-size: 15px; color: var(--fg-dim); }
+
+  .build { background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius); }
+  .alt .build { background: var(--bg); }
+  .build-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-dim); }
+  .copy { background: none; border: 1px solid var(--line); color: var(--fg-dim); border-radius: 6px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .copy:hover { color: var(--fg); border-color: var(--fg-dim); }
+  pre { margin: 0; padding: 18px; overflow-x: auto; font: 14px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  pre .c { color: var(--fg-dim); }
+  pre .p { color: var(--accent); user-select: none; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--fg); background: var(--bg-alt); padding: 1px 6px; border-radius: 4px; }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--fg-dim); }
+
+
+  /* Correções (gerado por correcoes.js) */
+  .log { max-width: 820px; display: grid; gap: 12px; }
+  details.build { background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius); }
+  details.build[open] { border-color: #555c6c; }
+  details.build summary {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+    padding: 16px 20px; cursor: pointer; list-style: none; border-radius: var(--radius);
+  }
+  details.build summary::-webkit-details-marker { display: none; }
+  details.build summary::before {
+    content: ""; width: 7px; height: 7px; flex: none;
+    border-right: 2px solid var(--fg-dim); border-bottom: 2px solid var(--fg-dim);
+    transform: rotate(-45deg); transition: transform .2s; margin-right: 2px;
+  }
+  details.build[open] summary::before { transform: rotate(45deg); }
+  details.build summary:hover b { color: #fff; }
+  details.build summary b { font-weight: 600; }
+  details.build .date { color: var(--fg-dim); font-size: 14px; }
+  details.build .count {
+    margin-left: auto; font-size: 13px; padding: 2px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--fg-dim);
+  }
+  details.build .count.has { border-color: var(--accent); color: var(--accent); }
+  details.build ul { list-style: none; margin: 0; padding: 0 20px 8px; }
+  details.build li { padding: 16px 0; border-top: 1px solid var(--line); }
+  details.build li strong { display: block; font-weight: 600; margin-bottom: 4px; }
+  details.build li span { display: block; font-size: 15px; line-height: 1.55; color: var(--fg-dim); }
+  details.build .none { margin: 0; padding: 14px 20px 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--fg-dim); }
+
+  /* Rodapé */
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--fg-dim); font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot .brand { font-size: 15px; }
+  .foot a { color: var(--fg-dim); }
+  .foot a:hover { color: var(--fg); }
+  .foot .links { display: flex; gap: 22px; }
+  .disclaimer { margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; max-width: 720px; }
+
+  @media (max-width: 860px) {
+    .about, .tour, .steps { grid-template-columns: 1fr; }
+    .about { gap: 8px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .tour { gap: 36px; }
+    section { padding: 64px 0; }
+    .hero { padding-top: 64px; padding-bottom: 40px; }
+  }
+  @media (max-width: 720px) {
+    .menu-btn { display: block; }
+    nav ul {
+      display: none; flex-direction: column; gap: 0;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 6px 24px 12px; font-size: 17px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+    }
+    header.open nav ul { display: flex; }
+    nav ul li + li { border-top: 1px solid var(--line); }
+    nav ul a { display: block; padding: 15px 0; color: var(--fg); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    body { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="#topo" aria-label="Agbara Linux, início">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Agbara <b>Linux</b></span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#telas">Telas</a></li>
+        <li><a href="#instalar">Instalar</a></li>
+        <li><a href="#correcoes">Correções</a></li>
+      </ul>
     </nav>
-    <header class="hero" id="topo">
-      <svg class="rings" width="640" height="640" fill="none" stroke="#5294e2" aria-hidden="true">
-        <circle cx="320" cy="320" r="150" opacity=".35" />
-        <circle cx="320" cy="320" r="225" opacity=".2" />
-        <circle cx="320" cy="320" r="305" opacity=".1" />
-      </svg>
-      <div class="w hero-content">
-        <svg class="mark" aria-hidden="true"><use href="#logo" /></svg>
-        <h1>Agbara <b>Linux</b></h1>
-        <p>Força e simplicidade. Debian unstable com XFCE, pronto para usar.</p>
-        <a class="btn p" href="#baixar">Baixar</a
-        ><a class="btn" href="#desktop">Conhecer o desktop</a>
-        <div class="facts">
-          <span>Base: Debian unstable (sid)</span><span>amd64</span><span>XFCE 4.20 · X11</span
-          ><span>Linux 7.3.9+deb14</span><span>Build de 20/12/2026</span>
-        </div>
-      </div>
-    </header>
+  </div>
+</header>
 
-    <section id="capturas">
-      <div class="w">
-        <h2>Veja a Agbara rodando</h2>
-        <p class="lead">
-          Capturas reais do sistema. Deslize, use as setas ou as miniaturas. Toque na imagem para
-          ampliar.
-        </p>
-        <div
-          class="car"
-          role="region"
-          aria-roledescription="carrossel"
-          aria-label="Capturas da Agbara"
-        >
-          <div class="stage">
-            <div class="shots">
-              <figure>
-                <button type="button" aria-label="Ampliar: Área de trabalho">
-                  <img
-                    src="img/desktop.jpg"
-                    width="1440"
-                    height="900"
-                    alt="Área de trabalho da Agbara com ícones e painel inferior"
-                  />
-                </button>
-              </figure>
-              <figure>
-                <button type="button" aria-label="Ampliar: Terminal e fastfetch">
-                  <img
-                    src="img/terminal.jpg"
-                    width="1440"
-                    height="900"
-                    alt="Terminal XFCE exibindo o fastfetch"
-                  />
-                </button>
-              </figure>
-              <figure>
-                <button type="button" aria-label="Ampliar: Sobre o sistema">
-                  <img
-                    src="img/sobre.jpg"
-                    width="1440"
-                    height="900"
-                    alt="Janela Sobre o XFCE com os dados da Agbara"
-                  />
-                </button>
-              </figure>
-              <figure>
-                <button type="button" aria-label="Ampliar: Instalador: boas-vindas">
-                  <img
-                    src="img/instalador-boas-vindas.jpg"
-                    width="1440"
-                    height="900"
-                    alt="Tela de boas-vindas do Calamares"
-                  />
-                </button>
-              </figure>
-              <figure>
-                <button type="button" aria-label="Ampliar: Instalador: registro">
-                  <img
-                    src="img/instalador-registro.jpg"
-                    width="1440"
-                    height="900"
-                    alt="Calamares com o registro da instalação aberto"
-                  />
-                </button>
-              </figure>
-            </div>
-            <button type="button" class="nav prev" aria-label="Captura anterior">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 5l-7 7 7 7" />
-              </svg></button
-            ><button type="button" class="nav next" aria-label="Próxima captura">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-          <div class="cap" aria-live="polite">
-            <span id="ctitle">Área de trabalho</span><span id="ccount">1 / 5</span>
-          </div>
-          <div class="thumbs">
-            <button type="button" aria-label="Área de trabalho" aria-current="true">
-              <img alt="" /></button
-            ><button type="button" aria-label="Terminal e fastfetch" aria-current="false">
-              <img alt="" /></button
-            ><button type="button" aria-label="Sobre o sistema" aria-current="false">
-              <img alt="" /></button
-            ><button type="button" aria-label="Instalador: boas-vindas" aria-current="false">
-              <img alt="" /></button
-            ><button type="button" aria-label="Instalador: registro" aria-current="false">
-              <img alt="" />
-            </button>
-          </div>
-        </div>
-        <div class="nums">
-          <div class="card"><b>Leve</b>baixo consumo de memória RAM</div>
-          <div class="card"><b>Compacta</b>imagem ISO otimizada para download</div>
-          <div class="card"><b>Enxuta</b>seleção essencial de pacotes</div>
-        </div>
-        <p class="lead note">
-          Projetada para entregar agilidade desde a sessão live, com foco em eficiência de recursos e ausência de programas desnecessários.
-        </p>
-      </div>
-    </section>
-    <dialog id="zoom" aria-label="Captura ampliada"><img alt="" /></dialog>
+<!-- Logo reutilizável -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 128 128">
+      <circle cx="64" cy="21" r="11" fill="none" stroke="#5294e2" stroke-width="8"/>
+      <g fill="#d3dae3">
+        <rect x="59" y="31" width="10" height="93" rx="5"/>
+        <path d="M53 42a29 13 0 0 0 0 26zM75 42a29 13 0 0 1 0 26z"/>
+        <path d="M53 70a29 13 0 0 0 0 26zM75 70a29 13 0 0 1 0 26z"/>
+        <path d="M53 98a29 13 0 0 0 0 26zM75 98a29 13 0 0 1 0 26z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-    <section id="desktop">
-      <div class="w">
-        <h2>Tudo a um atalho de distância</h2>
-        <p class="lead">
-          Experimente o lançador: digite para filtrar, use as setas e Enter. No sistema, ele abre
-          com <kbd>Super</kbd> + <kbd>D</kbd>.
-        </p>
-        <div class="screen">
-          <div class="panel">
-            <button id="tog" aria-expanded="true">Aplicativos</button><span>Demonstração</span>
-          </div>
-          <div class="launch" id="launch">
-            <input
-              id="q"
-              placeholder="Pesquisar..."
-              aria-label="Pesquisar aplicativos"
-              autocomplete="off"
-            />
-            <ul id="list"></ul>
-          </div>
-        </div>
-        <div id="msg" aria-live="polite"></div>
-        <div class="grid features">
-          <div class="card">
-            <h3>XFCE</h3>
-            <p>
-              Ambiente leve e rápido, que sai da frente e deixa o computador para os seus programas.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Arc-Dark</h3>
-            <p>Um tema escuro coeso, com a mesma paleta do login ao terminal.</p>
-          </div>
-          <div class="card">
-            <h3>Papirus Nord</h3>
-            <p>Ícones nítidos em tons frios, que combinam com o restante do visual.</p>
-          </div>
-          <div class="card">
-            <h3>Flatpak e Flathub</h3>
-            <p>Já configurados. Para instalar um aplicativo:</p>
-            <pre>flatpak install flathub &lt;id&gt;</pre>
-          </div>
-        </div>
-        <div class="sw">
-          <div class="c1">#2f343f</div>
-          <div class="c2">#383c4a</div>
-          <div class="c3">#404552</div>
-          <div class="c4">#5294e2</div>
-          <div class="c5">#d3dae3</div>
-        </div>
-        <p>
-          <kbd>Super</kbd> + <kbd>D</kbd> lançador &nbsp; <kbd>Alt</kbd> + <kbd>F2</kbd> executar
-          comando &nbsp; <kbd>Super</kbd> + <kbd>Tab</kbd> alternar janelas
-        </p>
-      </div>
-    </section>
+<main id="topo">
 
-    <section id="loja">
-      <div class="w">
-        <h2>Loja de Aplicativos</h2>
-        <p class="lead">
-          Instale programas sem abrir o terminal. A loja do sistema reúne apps do Flathub e dos
-          repositórios Debian em uma lista só, e foi feita para o dia a dia no Debian unstable.
-        </p>
-        <div class="store">
-          <div class="tabs" role="tablist" aria-label="Telas da loja"><button type="button" role="tab" id="tab-catalogo" aria-controls="pn-catalogo" aria-selected="true" tabindex="0">Catálogo</button><button type="button" role="tab" id="tab-instalados" aria-controls="pn-instalados" aria-selected="false" tabindex="-1">Instalados</button><button type="button" role="tab" id="tab-atualizacoes" aria-controls="pn-atualizacoes" aria-selected="false" tabindex="-1">Atualizações</button><button type="button" role="tab" id="tab-configuracoes" aria-controls="pn-configuracoes" aria-selected="false" tabindex="-1">Configurações</button></div>
-          <figure role="tabpanel" id="pn-catalogo" aria-labelledby="tab-catalogo"><img src="img/loja-catalogo.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Todos os apps" loading="lazy"><figcaption>Flathub e Debian na mesma lista, com busca, categorias e filtro por fonte. A captura mostra 6262 apps.</figcaption></figure><figure role="tabpanel" id="pn-instalados" aria-labelledby="tab-instalados" hidden><img src="img/loja-instalados.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Apps instalados" loading="lazy"><figcaption>Os programas Debian e Flatpak que já estão no sistema, com o botão Remover. Remoções que arrastam outros pacotes pedem confirmação.</figcaption></figure><figure role="tabpanel" id="pn-atualizacoes" aria-labelledby="tab-atualizacoes" hidden><img src="img/loja-atualizacoes.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Atualizações" loading="lazy"><figcaption>Sistema e Flatpaks em uma página só. Mostra o que muda antes de aplicar, avisa quando é preciso reiniciar e tem a área de drivers NVIDIA.</figcaption></figure><figure role="tabpanel" id="pn-configuracoes" aria-labelledby="tab-configuracoes" hidden><img src="img/loja-configuracoes.jpg" width="1008" height="682" alt="Loja de Aplicativos, tela Configurações" loading="lazy"><figcaption>Ative o Flathub, adicione ou remova repositórios Flatpak, escolha o idioma e ligue o modo seguro das atualizações.</figcaption></figure>
-        </div>
-        <div class="grid store-cards">
-          <div class="card">
-            <h3>Atualizações com salvaguarda</h3>
-            <p>
-              Antes de atualizar, a loja simula tudo e mostra o plano. Se o plano removeria algo
-              essencial, como o desktop, o login, o boot ou o kernel em uso, ela bloqueia e oferece
-              só a atualização segura, que nunca remove pacotes.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Aviso de reinício</h3>
-            <p>
-              Uma faixa amarela avisa quando o sistema pede reinício ou quando há um kernel mais
-              novo instalado. A loja nunca reinicia o computador sozinha.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Driver NVIDIA</h3>
-            <p>
-              Em computadores com placa NVIDIA, a loja instala o driver proprietário e, com Secure
-              Boot ativo, ajuda a cadastrar a chave de assinatura do módulo.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Arquivos .deb</h3>
-            <p>
-              Abra um <code>.deb</code> com a loja para ver nome, versão e dependências e instalar
-              com um clique. As dependências vêm dos repositórios.
-            </p>
-          </div>
-        </div>
-        <p class="lead note">
-          Instalar e remover pacotes Debian pede a sua senha. Atalhos: <kbd>Ctrl</kbd> + <kbd>F</kbd>
-          busca, <kbd>F5</kbd> atualiza os catálogos e <kbd>Ctrl</kbd> + <kbd>,</kbd> abre as
-          configurações.
-        </p>
-      </div>
-    </section>
+  <!-- Hero -->
+  <div class="wrap hero">
+    <svg class="mark" viewBox="0 0 128 128" role="img" aria-label="Logo do Agbara Linux"><use href="#logo"/></svg>
+    <h1>Agbara <b>Linux</b></h1>
+    <p class="tagline">Força e simplicidade.</p>
+    <p class="lead">Uma distribuição baseada em Debian, com desktop leve, visual coeso e Flathub configurado. Do instalador ao terminal, em português.</p>
+    <div class="btns">
+      <a class="btn primary" href="#instalar">Instalar</a>
+      <a class="btn ghost" href="#recursos">Conhecer recursos</a>
+    </div>
+    <div class="shot hero-shot">
+      <a class="zoom" href="images/desktop.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Área de trabalho do Agbara Linux com o logo ao fundo, painel inferior e ícones na lateral"><img src="images/desktop.jpg" width="1440" height="900" alt="Área de trabalho do Agbara Linux com o logo ao fundo, painel inferior e ícones na lateral"></a>
+    </div>
+  </div>
 
-    <section id="sistema" class="alt">
-      <div class="w">
-        <h2>Já vem incluído</h2>
-        <p class="lead">O que a Agbara entrega pronto, para você não precisar montar depois.</p>
-        <div class="grid">
-          <div class="card">
-            <h3>Menu moderno</h3>
-            <p>O painel usa o <code>xfce4-modern-menu</code>, como alternativa moderna ao Whisker Menu.</p>
-          </div>
-          <div class="card">
-            <h3>Secure Boot</h3>
-            <p>Inicia com o shim e o GRUB assinados, sem desativar o Secure Boot.</p>
-          </div>
-          <div class="card">
-            <h3>Dual boot</h3>
-            <p>O GRUB detecta outros sistemas instalados e os coloca no menu de inicialização.</p>
-          </div>
-          <div class="card">
-            <h3>Fontes completas</h3>
-            <p>Liberation e Noto Color Emoji, para documentos e sites aparecerem como esperado.</p>
-          </div>
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Sobre</p>
+        <h2>Um sistema que sai do caminho.</h2>
+      </div>
+      <div>
+        <p><em>Agbara</em> significa “força” ou “poder” em iorubá. O projeto parte dessa ideia: um sistema robusto por baixo e simples por cima.</p>
+        <p>Usa o <em>Debian</em> como base, em modelo rolling, com um XFCE enxuto e uma única paleta aplicada em tudo: tela de login, janelas, ícones, terminal e instalador.</p>
+        <p>Já vem com teclado, idioma e fuso horário do Brasil configurados, e com a loja de aplicativos pronta para instalar o que você precisar.</p>
+        <p>O Agbara Linux é um projeto independente e <em>não tem nenhum envolvimento com o projeto Debian</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recursos -->
+  <section id="recursos" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Recursos</p>
+      <h2>O essencial, já configurado.</h2>
+      <p class="intro">Sem excesso de programas pré-instalados. Só o necessário para começar a trabalhar logo após a instalação.</p>
+      <div class="grid">
+        <div>
+          <h3>Base Debian</h3>
+          <p>Pacotes sempre atualizados, no ramo <code>sid</code>, apoiados no vasto ecossistema de software do Debian.</p>
+        </div>
+        <div>
+          <h3>XFCE enxuto</h3>
+          <p>Desktop rápido e leve, sem componentes desnecessários. Roda bem em máquinas modestas.</p>
+        </div>
+        <div>
+          <h3>Visual Arc-Dark</h3>
+          <p>Tema escuro com ícones Papirus Nord, aplicado de forma consistente em todo o sistema.</p>
+        </div>
+        <div>
+          <h3>Flatpak + Flathub</h3>
+          <p>Flathub já vem ativo. Milhares de aplicativos a um clique, ou com <code>flatpak install</code>.</p>
+        </div>
+        <div>
+          <h3>Loja de Aplicativos</h3>
+          <p>Uma só interface para buscar, instalar e atualizar apps do Flathub e dos repositórios Debian.</p>
+        </div>
+        <div>
+          <h3>Instalador Calamares</h3>
+          <p>Instalação guiada em português, com suporte a UEFI e BIOS, Btrfs, LVM e disco criptografado.</p>
+        </div>
+        <div>
+          <h3>Áudio moderno</h3>
+          <p>PipeWire com controle de volume no painel e <code>pavucontrol</code> para ajustes finos.</p>
+        </div>
+        <div>
+          <h3>Hardware reconhecido</h3>
+          <p>Firmwares de Wi-Fi comuns (Intel, Realtek, Atheros, Broadcom, MediaTek) e microcode de CPU incluídos.</p>
+        </div>
+        <div>
+          <h3>Tudo a um atalho</h3>
+          <p>Lançador rofi no tema do sistema. Use <code>Alt</code> + <code>F2</code> para abrir qualquer aplicativo.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="sid">
-      <div class="w">
-        <h2>Feita sobre o Debian unstable</h2>
-        <p class="lead">
-          O sid é contínuo: os pacotes chegam cedo e não há versões fechadas. Em troca, uma
-          atualização pode ocasionalmente quebrar algo. A Agbara é para quem aceita cuidar disso.
-        </p>
-        <div class="grid">
-          <div class="card">
-            <h3>Leia antes de confirmar</h3>
-            <p>Se o apt propuser remover muitos pacotes, cancele e tente novamente mais tarde.</p>
-            <pre>
-sudo apt update
-sudo apt full-upgrade</pre>
-          </div>
-          <div class="card">
-            <h3>Veja bugs conhecidos</h3>
-            <p>O apt-listbugs avisa sobre falhas graves antes da instalação.</p>
-            <pre>sudo apt install apt-listbugs</pre>
-          </div>
-          <div class="card">
-            <h3>Tenha um caminho de volta</h3>
-            <p>Guarde cópias dos seus arquivos e mantenha o pendrive live por perto.</p>
-          </div>
+  <!-- Telas -->
+  <section id="telas">
+    <div class="wrap">
+      <p class="eyebrow">Telas</p>
+      <h2>Do instalador ao terminal.</h2>
+      <p class="intro">Uma identidade visual única, sem remendos entre um aplicativo e outro.</p>
+      <div class="tour">
+        <figure>
+          <div class="shot"><a class="zoom" href="images/instalador-boas-vindas.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Tela de boas-vindas do instalador Calamares com o logo do Agbara Linux"><img loading="lazy" src="images/instalador-boas-vindas.jpg" width="1440" height="900" alt="Tela de boas-vindas do instalador Calamares com o logo do Agbara Linux"></a></div>
+          <figcaption><b>Instalador</b>Calamares, em português, com a marca do sistema.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><a class="zoom" href="images/loja-catalogo.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Loja de Aplicativos listando apps do Flathub e do Debian"><img loading="lazy" src="images/loja-catalogo.jpg" width="1008" height="682" alt="Loja de Aplicativos listando apps do Flathub e do Debian"></a></div>
+          <figcaption><b>Loja de Aplicativos</b>Milhares de apps do Flathub e do Debian.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><a class="zoom" href="images/terminal.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Terminal do XFCE exibindo o fastfetch com o logo do Agbara Linux"><img loading="lazy" src="images/terminal.jpg" width="1440" height="900" alt="Terminal do XFCE exibindo o fastfetch com o logo do Agbara Linux"></a></div>
+          <figcaption><b>Terminal</b>Arc-Dark também na linha de comando.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instalar -->
+  <section id="instalar" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Instalar</p>
+      <h2>Três passos até o primeiro boot.</h2>
+      <p class="intro">Teste primeiro no modo live, sem alterar nada no computador. Quando gostar, instale.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Obtenha a ISO</h3>
+          <p>Baixe a imagem na página de <a href="https://github.com/ogoncas/agbara-linux/releases">lançamentos</a> ou gere a sua, como mostrado abaixo.</p>
+        </li>
+        <li>
+          <h3>Grave em um pendrive</h3>
+          <p>Use o Balena Etcher, o Ventoy ou o <code>dd</code>. A imagem é híbrida e inicia em UEFI e BIOS.</p>
+        </li>
+        <li>
+          <h3>Inicie e instale</h3>
+          <p>Dê boot pelo pendrive, explore o sistema e abra o instalador pela área de trabalho.</p>
+        </li>
+      </ol>
+
+      <div class="build">
+        <div class="build-head">
+          <span>Compilar a ISO (Debian ou derivados)</span>
+          <button class="copy" type="button" data-copy>Copiar</button>
         </div>
+<pre id="cmd"><span class="c"># clone o projeto e execute o script de build</span>
+<span class="p">$</span> git clone https://github.com/ogoncas/agbara-linux.git
+<span class="p">$</span> cd agbara-linux
+<span class="p">$</span> sudo ./build.sh</pre>
       </div>
-    </section>
+      <p class="note">O script instala as dependências do <code>live-build</code> e gera a ISO na própria pasta. O processo baixa vários pacotes e pode levar um tempo.</p>
+    </div>
+  </section>
 
-    <section id="correcoes">
-      <div class="w">
-        <h2>Correções por build</h2>
-        <p class="lead">
-          Os problemas corrigidos em cada versão. Se um build não trouxe correções, ele aparece
-          marcado como tal.
-        </p>
-        <div class="log" id="log"><noscript>Ative o JavaScript para ver a lista.</noscript></div>
+  <!-- Correções -->
+  <section id="correcoes">
+    <div class="wrap">
+      <p class="eyebrow">Correções</p>
+      <h2>Bugs corrigidos em cada build.</h2>
+      <p class="intro">O histórico do que foi resolvido a cada versão do sistema, da mais recente para a mais antiga.</p>
+      <div class="log" id="log">
+        <noscript><p class="note">Ative o JavaScript para ver a lista de correções.</p></noscript>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="baixar" class="alt">
-      <div class="w">
-        <h2>Baixar e gravar</h2>
-        <p class="lead">Versão 2026.12.20 para computadores de 64 bits (amd64), com 1,85 GB. Depois de baixar, confira o arquivo com a soma abaixo.</p>
-        <p class="download">
-          <a class="btn p" href="https://github.com/ogoncas/agbara-linux/releases/download/v2026.12.20/agbara-linux-amd64.hybrid.iso">Baixar a ISO</a>
-          <a class="btn" href="https://github.com/ogoncas/agbara-linux/releases/latest">Ver no GitHub</a>
-        </p>
-        <div class="card sum">
-          <h3>SHA-256</h3>
-          <p><code>agbara-linux-amd64.hybrid.iso</code></p>
-          <pre id="hash">6cd7befdc0efff4df16f7c21dda2325e2bae1939019c3572cd1635f9dca12125</pre>
-          <button type="button" class="btn" id="copiar">Copiar soma</button>
-          <span id="copiado" role="status"></span>
-        </div>
-        <div class="grid grid-wide">
-          <div class="card">
-            <h3>1. Confira o arquivo</h3>
-            <p>Na pasta da ISO, o comando deve responder OK.</p>
-            <pre>echo "6cd7befdc0efff4df16f7c21dda2325e2bae1939019c3572cd1635f9dca12125  agbara-linux-amd64.hybrid.iso" | sha256sum -c</pre>
-          </div>
-          <div class="card">
-            <h3>2. Grave no pendrive</h3>
-            <p>
-              Troque <code>/dev/sdX</code> pelo seu pendrive (confira com <code>lsblk</code>). Tudo
-              nele será apagado.
-            </p>
-            <pre>sudo dd if=agbara-linux-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
-          </div>
-        </div>
-      </div>
-    </section>
+</main>
 
-    <footer>
-      <div class="w">
-        <p><b>Agbara</b> vem do iorubá e remete a força.</p>
-        <p>
-          Projeto independente, baseado no Debian e sem vínculo oficial com o Projeto Debian. Debian
-          é marca registrada da Software in the Public Interest, Inc.
-        </p>
-      </div>
-    </footer>
-    <script src="js/lancador.js"></script>
-    <script src="js/capturas.js"></script>
-    <script src="js/correcoes.js"></script>
-    <script src="js/loja.js"></script>
-    <script src="js/copiar.js"></script>
-  </body>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#topo">
+      <svg viewBox="0 0 128 128" aria-hidden="true" width="20" height="20"><use href="#logo"/></svg>
+      <span>Agbara <b>Linux</b></span>
+    </a>
+    <div class="links">
+      <a href="https://github.com/ogoncas/agbara-linux-build">Código-fonte</a>
+      <a href="https://github.com/ogoncas/agbara-linux/releases">Lançamentos</a>
+    </div>
+    <span>Força e simplicidade.</span>
+  </div>
+  <div class="wrap">
+    <p class="disclaimer">O Agbara Linux é um projeto independente. Não é afiliado, apoiado nem mantido pelo projeto Debian, e não tem nenhum envolvimento com ele. O Debian é utilizado apenas como base técnica. “Debian” é marca registrada de Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="correcoes.js"></script>
+<script>
+  // Menu hambúrguer (mobile)
+  (function () {
+    var header = document.querySelector('header');
+    var btn = header.querySelector('.menu-btn');
+    var menu = document.getElementById('menu');
+    function set(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+    btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('open')) { set(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!header.contains(e.target)) set(false);
+    });
+    window.matchMedia('(min-width: 721px)').addEventListener('change', function (e) {
+      if (e.matches) set(false);
+    });
+  })();
+
+  // Botão "Copiar" do bloco de comandos
+  (function () {
+    var btn = document.querySelector('[data-copy]');
+    var pre = document.getElementById('cmd');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function () {
+      var text = pre.textContent.split('\n')
+        .filter(function (l) { return l.indexOf('#') !== 0; })
+        .map(function (l) { return l.replace(/^\$\s?/, ''); })
+        .join('\n').trim();
+      var done = function () {
+        btn.textContent = 'Copiado';
+        setTimeout(function () { btn.textContent = 'Copiar'; }, 1600);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    });
+  })();
+</script>
+</body>
 </html>
