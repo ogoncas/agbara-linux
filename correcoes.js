@@ -5,6 +5,8 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.20-2", data: "20/12/2026", correcoes: [
+    ] },
     { versao: "2026.12.20", data: "20/12/2026", correcoes: [
     ] },
     { versao: "2026.12.19-2", data: "19/12/2026", correcoes: [
