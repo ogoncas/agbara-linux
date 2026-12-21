@@ -5,6 +5,9 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.21-3", data: "21/12/2026", correcoes: [
+      { titulo: "Comando fdisk ausente no sistema", detalhe: "Inclui o pacote fdisk, que não vinha na ISO nem no sistema instalado, para listar e editar tabelas de partição no terminal." },
+    ] },
     { versao: "2026.12.21-2", data: "21/12/2026", correcoes: [
     ] },
     { versao: "2026.12.21", data: "21/12/2026", correcoes: [
