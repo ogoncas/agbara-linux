@@ -5,6 +5,8 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.21-2", data: "21/12/2026", correcoes: [
+    ] },
     { versao: "2026.12.21", data: "21/12/2026", correcoes: [
       { titulo: "Cursor Qogir no sistema e na tela de login", detalhe: "Adiciona o qogir-cursor-theme (repositório agbara-apt) e aplica o 'Qogir Cursors' em tamanho 22 na sessão XFCE/GTK, no X11 e no LightDM. O novo hook 0210-agbara-cursor descobre o diretório do tema pelo nome no index.theme e preenche as configurações; se o tema não for encontrado, o build falha com mensagem clara." },
       { titulo: "Apps fixados no Docklike e nos favoritos do menu", detalhe: "Chromium, Thunar, Loja do XFCE, Mousepad e Terminal vêm fixados no Docklike (pinned) e nos favoritos do Menu Moderno. Na sessão live, o instalador continua aparecendo no início dos favoritos." },
