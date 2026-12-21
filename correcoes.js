@@ -5,6 +5,12 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.21", data: "21/12/2026", correcoes: [
+      { titulo: "Cursor Qogir no sistema e na tela de login", detalhe: "Adiciona o qogir-cursor-theme (repositório agbara-apt) e aplica o 'Qogir Cursors' em tamanho 22 na sessão XFCE/GTK, no X11 e no LightDM. O novo hook 0210-agbara-cursor descobre o diretório do tema pelo nome no index.theme e preenche as configurações; se o tema não for encontrado, o build falha com mensagem clara." },
+      { titulo: "Apps fixados no Docklike e nos favoritos do menu", detalhe: "Chromium, Thunar, Loja do XFCE, Mousepad e Terminal vêm fixados no Docklike (pinned) e nos favoritos do Menu Moderno. Na sessão live, o instalador continua aparecendo no início dos favoritos." },
+      { titulo: "Usuário da sessão live aparecia como Debian Live user", detalhe: "O nome de exibição agora é 'Agbara Live user', definido em /etc/live/config.conf.d/agbara.conf (LIVE_USER_FULLNAME)." },
+      { titulo: "Docklike e relógio não aplicavam a configuração desejada", detalhe: "O docklike-3.rc passou a usar o cabeçalho [user] e a configuração final (indicadores em pontos, cores ativo #99c1f1 e inativo #c0bfbc). O relógio usava o layout 'hora e data'; agora usa o layout só hora (digital-layout=3), mantendo a data no tooltip." },
+    ] },
     { versao: "2026.12.20-2", data: "20/12/2026", correcoes: [
       { titulo: "Painel XFCE reorganizado com novo layout e tamanho fixo", detalhe: "Painel e bandeja configurados com ícones fixos de 21 px (tamanho automático desligado, linha única, itens visíveis por padrão e sem ícones quadrados ou simbólicos). Relógio exibe apenas a hora (%R), mantendo a data no tooltip. Nova ordem: Menu Moderno, separador tipo alça, Docklike, separador expansível transparente, bandeja, separador transparente, PulseAudio, Notificações, Relógio e separador transparente final." },
       { titulo: "Tasklist padrão substituído pelo Docklike", detalhe: "Adiciona xfce4-docklike-plugin (v0.5.1) e remove o tasklist padrão. Configurado via docklike-3.rc no skel com botão do meio em 'Fechar tudo', indicadores em retângulos com posição automática, cor do tema desligada (ativo #99c1f1, inativo #c0bfbc) e todas as caixas desmarcadas." },
