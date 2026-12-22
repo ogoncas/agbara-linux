@@ -5,6 +5,9 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.22", data: "22/12/2026", correcoes: [
+      { titulo: "Novo instalador GTK3 substituindo o Calamares", detalhe: "Substitui o Calamares pelo agbara-installer (em config/includes.chroot/usr/lib/agbara-installer/), com interface GTK3 rodando como usuário da sessão e backend em processo separado via sudo -n --worker (comunicação JSON via stdin/stdout, sem gravar senhas no log). Instala exclusivamente em btrfs (subvolumes @, @home, @log, @cache e @swap opcional, compress=zstd:3, noatime e discard=async em SSD), com suporte a UEFI e BIOS, criptografia LUKS2 opcional, swap em arquivo e modos de disco inteiro ou espaço livre GPT (reaproveitando a ESP para dual boot com os-prober). Log em /tmp/agbara-installer.log (copiado para /var/log/agbara-installer.log)." },
+    ] },
     { versao: "2026.12.21-3", data: "21/12/2026", correcoes: [
       { titulo: "Comando fdisk ausente no sistema", detalhe: "Inclui o pacote fdisk, que não vinha na ISO nem no sistema instalado, para listar e editar tabelas de partição no terminal." },
     ] },
