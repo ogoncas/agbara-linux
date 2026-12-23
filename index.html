@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agbara Linux — Força e simplicidade</title>
-<meta name="description" content="Agbara Linux é uma distribuição baseada em Debian com XFCE enxuto, tema Arc-Dark, Flatpak configurado e instalador Calamares. Em português, pronta para usar.">
+<meta name="description" content="Agbara Linux é uma distribuição baseada em Debian com XFCE enxuto, tema Arc-Dark, Flatpak configurado, instalador próprio e snapshots Btrfs. Em português, pronta para usar.">
 <meta name="theme-color" content="#2f343f">
 <meta property="og:title" content="Agbara Linux">
-<meta property="og:description" content="Força e simplicidade. Debian, XFCE, Arc-Dark e Flathub, prontos desde o primeiro boot.">
+<meta property="og:description" content="Força e simplicidade. Debian, XFCE, Arc-Dark, Flathub e snapshots Btrfs, prontos desde o primeiro boot.">
 <meta property="og:image" content="images/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -267,7 +267,7 @@
     <svg class="mark" viewBox="0 0 128 128" role="img" aria-label="Logo do Agbara Linux"><use href="#logo"/></svg>
     <h1>Agbara <b>Linux</b></h1>
     <p class="tagline">Força e simplicidade.</p>
-    <p class="lead">Uma distribuição baseada em Debian, com desktop leve, visual coeso e Flathub configurado. Do instalador ao terminal, em português.</p>
+    <p class="lead">Uma distribuição baseada em Debian, com desktop leve, visual coeso, snapshots Btrfs e Flathub configurado. Do instalador ao terminal, em português.</p>
     <div class="btns">
       <a class="btn primary" href="#instalar">Instalar</a>
       <a class="btn ghost" href="#recursos">Conhecer recursos</a>
@@ -287,7 +287,7 @@
       <div>
         <p><em>Agbara</em> significa “força” ou “poder” em iorubá. O projeto parte dessa ideia: um sistema robusto por baixo e simples por cima.</p>
         <p>Usa o <em>Debian</em> como base, em modelo rolling, com um XFCE enxuto e uma única paleta aplicada em tudo: tela de login, janelas, ícones, terminal e instalador.</p>
-        <p>Já vem com teclado, idioma e fuso horário do Brasil configurados, e com a loja de aplicativos pronta para instalar o que você precisar.</p>
+        <p>Já vem com teclado, idioma e fuso horário do Brasil configurados, snapshots Btrfs automáticos antes de atualizações do APT e a loja de aplicativos pronta para uso.</p>
         <p>O Agbara Linux é um projeto independente e <em>não tem nenhum envolvimento com o projeto Debian</em>.</p>
       </div>
     </div>
@@ -306,11 +306,11 @@
         </div>
         <div>
           <h3>XFCE enxuto</h3>
-          <p>Desktop rápido e leve, sem componentes desnecessários. Roda bem em máquinas modestas.</p>
+          <p>Desktop rápido e leve, com Docklike e Menu Moderno. Roda bem em máquinas modestas.</p>
         </div>
         <div>
           <h3>Visual Arc-Dark</h3>
-          <p>Tema escuro com ícones Papirus Nord, aplicado de forma consistente em todo o sistema.</p>
+          <p>Tema escuro com ícones Papirus Nord e cursor Qogir, aplicados de forma consistente em todo o sistema.</p>
         </div>
         <div>
           <h3>Flatpak + Flathub</h3>
@@ -321,12 +321,12 @@
           <p>Uma só interface para buscar, instalar e atualizar apps do Flathub e dos repositórios Debian.</p>
         </div>
         <div>
-          <h3>Instalador Calamares</h3>
-          <p>Instalação guiada em português, com suporte a UEFI e BIOS, Btrfs, LVM e disco criptografado.</p>
+          <h3>Agbara Installer</h3>
+          <p>Instalador GTK3 próprio em português, com instalação em Btrfs (subvolumes <code>@</code>, <code>@home</code> e <code>@swap</code>), UEFI/BIOS, LUKS2 opcional e dual boot GPT.</p>
         </div>
         <div>
-          <h3>Áudio moderno</h3>
-          <p>PipeWire com controle de volume no painel e <code>pavucontrol</code> para ajustes finos.</p>
+          <h3>Snapshots Btrfs</h3>
+          <p>Gerenciador gráfico <code>agbara-snapshots</code> com criação automática antes de alterações do APT, restauração atômica e cópia dos arquivos de <code>/boot</code>.</p>
         </div>
         <div>
           <h3>Hardware reconhecido</h3>
@@ -348,7 +348,7 @@
       <p class="intro">Uma identidade visual única, sem remendos entre um aplicativo e outro.</p>
       <div class="tour">
         <figure>
-          <div class="shot"><a class="zoom" href="images/instalador.png" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Tela de boas-vindas do instalador Calamares com o logo do Agbara Linux"><img loading="lazy" src="images/instalador.png" width="1440" height="900" alt="Tela de boas-vindas do instalador Calamares com o logo do Agbara Linux"></a></div>
+          <div class="shot"><a class="zoom" href="images/instalador.png" target="_blank" rel="noopener" aria-label="Abrir imagem em nova aba: Tela de boas-vindas do Agbara Installer com o logo do Agbara Linux"><img loading="lazy" src="images/instalador.png" width="1440" height="900" alt="Tela de boas-vindas do Agbara Installer com o logo do Agbara Linux"></a></div>
           <figcaption><b>Instalador</b>Agbara-Installer, em português, com a marca do sistema.</figcaption>
         </figure>
         <figure>
