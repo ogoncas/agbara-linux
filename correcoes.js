@@ -5,6 +5,8 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.24", data: "24/12/2026", correcoes: [
+    ] },
     { versao: "2026.12.22-2", data: "22/12/2026", correcoes: [
       { titulo: "Nomes de grupos do sistema recusados na criação de usuário", detalhe: "A validação de nome de usuário (validate_username) agora consulta os grupos do sistema (grp.getgrnam, GID < 1000 e nogroup) e rejeita nomes como users, sudo, audio, staff, video e operator já na tela de usuário, evitando falha do useradd após alterar o disco." },
       { titulo: "Tamanho do swap somado ao espaço mínimo exigido", detalhe: "O cálculo de espaço necessário passa a incluir o tamanho escolhido para o swap (tanto no modo de disco inteiro quanto no espaço livre), impedindo que a instalação falhe depois do particionamento." },
