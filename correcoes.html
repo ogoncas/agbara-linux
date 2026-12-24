@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correções — Agbara Linux</title>
+<meta name="description" content="Histórico de bugs corrigidos em cada build do Agbara Linux.">
+<meta name="theme-color" content="#2f343f">
+<meta property="og:title" content="Correções — Agbara Linux">
+<meta property="og:description" content="Histórico de bugs corrigidos em cada build do Agbara Linux.">
+<meta property="og:image" content="images/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="index.html" aria-label="Agbara Linux, início">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Agbara <b>Linux</b></span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#recursos">Recursos</a></li>
+        <li><a href="index.html#telas">Telas</a></li>
+        <li><a href="index.html#instalar">Instalar</a></li>
+        <li><a href="correcoes.html" aria-current="page">Correções</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Logo reutilizável -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 128 128">
+      <circle cx="64" cy="21" r="11" fill="none" stroke="#5294e2" stroke-width="8"/>
+      <g fill="#d3dae3">
+        <rect x="59" y="31" width="10" height="93" rx="5"/>
+        <path d="M53 42a29 13 0 0 0 0 26zM75 42a29 13 0 0 1 0 26z"/>
+        <path d="M53 70a29 13 0 0 0 0 26zM75 70a29 13 0 0 1 0 26z"/>
+        <path d="M53 98a29 13 0 0 0 0 26zM75 98a29 13 0 0 1 0 26z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="topo">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Correções</p>
+      <h1>Bugs corrigidos em cada build.</h1>
+      <p class="intro">O histórico do que foi resolvido a cada versão do sistema, da mais recente para a mais antiga.</p>
+      <div class="log" id="log">
+        <noscript><p class="note">Ative o JavaScript para ver a lista de correções.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 128 128" aria-hidden="true" width="20" height="20"><use href="#logo"/></svg>
+      <span>Agbara <b>Linux</b></span>
+    </a>
+    <div class="links">
+      <a href="https://github.com/ogoncas/agbara-linux-build">Código-fonte</a>
+      <a href="https://github.com/ogoncas/agbara-linux/releases">Lançamentos</a>
+    </div>
+    <span>Força e simplicidade.</span>
+  </div>
+  <div class="wrap">
+    <p class="disclaimer">O Agbara Linux é um projeto independente. Não é afiliado, apoiado nem mantido pelo projeto Debian, e não tem nenhum envolvimento com ele. O Debian é utilizado apenas como base técnica. “Debian” é marca registrada de Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="correcoes.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

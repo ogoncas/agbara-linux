@@ -70,16 +70,19 @@
     ] },
   ];
 
-  const log = document.getElementById("log");
+  const QTD_RECENTES = 5; // quantos builds aparecem no index
+
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text) n.textContent = text;
     return n;
   };
+  const ancora = (b) => "build-" + b.versao;
 
-  BUILDS.forEach((b, i) => {
+  const montar = (destino, builds) => builds.forEach((b, i) => {
     const d = el("details", "build");
+    d.id = ancora(b);
     d.open = i === 0;
     const sum = el("summary");
     sum.append(el("b", "", "Build " + b.versao), el("span", "date", b.data));
@@ -99,6 +102,25 @@
     } else {
       d.append(el("p", "none", "Nenhuma correção registrada neste build."));
     }
-    log.append(d);
+    destino.append(d);
   });
+
+  // index.html: só os builds mais recentes
+  const recentes = document.getElementById("recentes");
+  if (recentes) montar(recentes, BUILDS.slice(0, QTD_RECENTES));
+
+  // correcoes.html: histórico completo
+  const log = document.getElementById("log");
+  if (!log) return;
+  montar(log, BUILDS);
+
+  // Abre e mostra o build indicado no endereço (ex.: #build-2026.12.22)
+  const abrirAlvo = () => {
+    const alvo = document.getElementById(location.hash.slice(1));
+    if (!alvo) return;
+    alvo.open = true;
+    alvo.scrollIntoView();
+  };
+  window.addEventListener("hashchange", abrirAlvo);
+  abrirAlvo();
 })();
