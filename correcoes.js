@@ -5,6 +5,13 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.25", data: "25/12/2026", correcoes: [
+      { titulo: "Tela de boas-vindas do instalador simplificada", detalhe: "Removidos os tópicos sobre btrfs com subvolumes, criptografia opcional e arquivo de swap." },
+      { titulo: "Criptografia do disco obrigatória", detalhe: "Toda instalação usa LUKS2, sem opção de desativar. A tela de disco avisa que a senha será pedida sempre que o computador ligar e que, se for esquecida, os dados não poderão ser recuperados. O aviso sobre instalar sem criptografia foi removido." },
+      { titulo: "Swap com modo automático ou manual", detalhe: "No modo automático, o arquivo de swap tem de 2 a 8 GiB conforme a memória. No manual, o tamanho vai de 0 a 64 GiB (0 = sem swap)." },
+      { titulo: "Login automático removido do instalador", detalhe: "A opção 'Entrar automaticamente' saiu da tela de criação do usuário e do processo de instalação." },
+      { titulo: "Foto de perfil na criação do usuário", detalhe: "A foto aparece centralizada, com um ícone de lápis que abre uma janela com oito opções nas cores do Arc-Dark, além das iniciais do nome de usuário, usadas quando nenhuma foto é escolhida. A imagem é gravada no AccountsService (tela de login) e em ~/.face." },
+    ] },
     { versao: "2026.12.24", data: "24/12/2026", correcoes: [
     ] },
     { versao: "2026.12.22-2", data: "22/12/2026", correcoes: [
