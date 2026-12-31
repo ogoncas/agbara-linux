@@ -5,6 +5,15 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2026.12.31", data: "31/12/2026", correcoes: [
+      { titulo: "Instalador em tela cheia e sem bordas", detalhe: "O instalador abre ocupando a tela inteira, sem bordas nem barra de título. O conteúdo fica em uma coluna central, sem esticar os formulários em monitores largos, e o botão 'Cancelar' continua disponível para sair." },
+      { titulo: "Área de imagens adaptável", detalhe: "As imagens das telas de boas-vindas e de instalação se ajustam ao espaço livre sem distorcer, com moldura fina. Os slides ganharam transição suave e indicadores de posição (novo componente artview.py)." },
+      { titulo: "Artes do instalador redesenhadas", detalhe: "Tela de boas-vindas e os quatro slides refeitos no padrão Arc-Dark, com cantos retos e formato 16:9, gerados em 1920×1080. O slide de atalhos agora descreve a função de cada um." },
+      { titulo: "Novas fotos de perfil", detalhe: "As oito opções de avatar foram redesenhadas." },
+      { titulo: "Novas artes de boot", detalhe: "O fundo do GRUB e a tela de splash foram refeitos no mesmo estilo do instalador." },
+      { titulo: "Temporizador dos slides duplicado após falha", detalhe: "Ao tentar instalar novamente depois de uma falha, o instalador não cria mais um segundo temporizador para os slides." },
+      { titulo: "Pacote python3-gi-cairo adicionado", detalhe: "Incluído na lista de pacotes, pois é necessário para desenhar a nova área de imagens." },
+    ] },
     { versao: "2026.12.30", data: "30/12/2026", correcoes: [
     ] },
     { versao: "2026.12.26", data: "26/12/2026", correcoes: [
