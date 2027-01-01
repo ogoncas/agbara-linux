@@ -5,6 +5,11 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2027.01.01", data: "01/01/2027", correcoes: [
+      { titulo: "Nova tela de inicialização (Plymouth)", detalhe: "O sistema ganhou uma tela gráfica de inicialização e desligamento no padrão do Agbara, com logo central e brilho pulsante, ativada na ISO e no sistema instalado." },
+      { titulo: "Senha do disco na tela gráfica", detalhe: "O pedido de senha do disco criptografado passa a aparecer dentro do tema." },
+      { titulo: "Atalhos genéricos ocultos do menu", detalhe: "Visualizador de imagens, Reprodutor de áudio e Reprodutor de vídeo do Xfce não aparecem mais no menu." },
+    ] },
     { versao: "2026.12.31", data: "31/12/2026", correcoes: [
       { titulo: "Instalador em tela cheia e sem bordas", detalhe: "O instalador abre ocupando a tela inteira, sem bordas nem barra de título. O conteúdo fica em uma coluna central, sem esticar os formulários em monitores largos, e o botão 'Cancelar' continua disponível para sair." },
       { titulo: "Área de imagens adaptável", detalhe: "As imagens das telas de boas-vindas e de instalação se ajustam ao espaço livre sem distorcer, com moldura fina. Os slides ganharam transição suave e indicadores de posição (novo componente artview.py)." },
