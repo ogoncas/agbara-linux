@@ -5,6 +5,17 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2027.01.02", data: "02/01/2027", correcoes: [
+      { titulo: "Bluetooth", detalhe: "Incluídos o BlueZ e o gerenciador Blueman, com o serviço ativado e suporte a áudio Bluetooth." },
+      { titulo: "Impressão com CUPS", detalhe: "Incluídos o CUPS, drivers de impressora, o configurador de impressoras e a descoberta de impressoras na rede." },
+      { titulo: "Codecs de mídia", detalhe: "Incluídos FFmpeg, plugins GStreamer, aceleração de vídeo VA-API e suporte a imagens HEIF, AVIF e WebP." },
+      { titulo: "Bloqueio de outros desktops também no sistema instalado", detalhe: "A regra do APT passa a permanecer no sistema depois da instalação." },
+      { titulo: "ISO com número do build e SHA-256", detalhe: "O build.sh gera a ISO com o número do build no nome e um arquivo .sha256 para conferência." },
+      { titulo: "Limpeza dos arquivos do modo live", detalhe: "Os serviços e scripts usados apenas no modo live são removidos no primeiro boot do sistema instalado." },
+      { titulo: "Falhas na ativação de serviços interrompem o build", detalhe: "Os hooks deixam de ignorar erros ao ativar serviços." },
+      { titulo: "Players de música e vídeo", detalhe: "Incluídos o Quod Libet para músicas e o Parole para vídeos, definidos como programas padrão." },
+      { titulo: "Calculadora", detalhe: "Incluído o Galculator." },
+    ] },
     { versao: "2027.01.01-2", data: "01/01/2027", correcoes: [
       { titulo: "Pendrive de instalação protegido no modo 'carregar na RAM'", detalhe: "O instalador passa a reconhecer a mídia de instalação também pelo rótulo AGBARA (ISO9660 ou FAT), impedindo que o pendrive seja escolhido como disco de destino." },
       { titulo: "Senha do usuário com pelo menos 8 caracteres", detalhe: "A tela de usuário informa o tamanho mínimo e recusa senhas menores." },
