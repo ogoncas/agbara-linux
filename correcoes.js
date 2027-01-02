@@ -5,6 +5,13 @@
   "use strict";
 
   const BUILDS = [
+    { versao: "2027.01.01-2", data: "01/01/2027", correcoes: [
+      { titulo: "Pendrive de instalação protegido no modo 'carregar na RAM'", detalhe: "O instalador passa a reconhecer a mídia de instalação também pelo rótulo AGBARA (ISO9660 ou FAT), impedindo que o pendrive seja escolhido como disco de destino." },
+      { titulo: "Senha do usuário com pelo menos 8 caracteres", detalhe: "A tela de usuário informa o tamanho mínimo e recusa senhas menores." },
+      { titulo: "Número do build no sistema", detalhe: "O /etc/os-release passa a informar o build em BUILD_ID, lido de /usr/share/agbara/build-id." },
+      { titulo: "Chave do Flathub conferida no build", detalhe: "O hook 0300 só adiciona o Flathub se o endereço e a impressão digital da chave forem os esperados; caso contrário, o build falha." },
+      { titulo: "Visualizador de imagens do instalador checado no build", detalhe: "O artview.py entrou na verificação de compilação do hook 0900." },
+    ] },
     { versao: "2027.01.01", data: "01/01/2027", correcoes: [
       { titulo: "Nova tela de inicialização (Plymouth)", detalhe: "O sistema ganhou uma tela gráfica de inicialização e desligamento no padrão do Agbara, com logo central e brilho pulsante, ativada na ISO e no sistema instalado." },
       { titulo: "Senha do disco na tela gráfica", detalhe: "O pedido de senha do disco criptografado passa a aparecer dentro do tema." },
