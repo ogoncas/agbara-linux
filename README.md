@@ -9,24 +9,21 @@ Força e simplicidade. Debian unstable (sid) com XFCE, tema Arc-Dark e ícones P
 | ![Loja e Catálogo](images/loja-catalogo.png) | ![Terminal](images/terminal.png) |
 ## Baixar
 
-[**agbara-linux-amd64.hybrid.iso**](https://github.com/ogoncas/agbara-linux/releases/download/v2027.01.01-2/agbara-linux-amd64.hybrid.iso) · versão 2027.01.01-2 · 2.0 GB · 64 bits
+Devido ao limite de 2 GB por arquivo do GitHub, a ISO foi dividida em duas partes.
 
-```
-SHA-256: 78d69a443b13d81e1e118228092dedcbe8e5eb4366b6ebc8528f0c7674182c2a
-```
+1. Baixe **ambos os arquivos** (`.001` e `.002`) disponíveis em releases para a mesma pasta.
+2. Extraia apenas a primeira parte:
+   ```bash
+   7z x agbara-linux-2027.01.02-amd64.7z.001
+   ```
+3. Confira o SHA-256 da ISO extraída usando o arquivo `sha256sums.txt`.
 
 ## Instalar
-
-Confira o arquivo:
-
-```bash
-echo "78d69a443b13d81e1e118228092dedcbe8e5eb4366b6ebc8528f0c7674182c2a  agbara-linux-amd64.hybrid.iso" | sha256sum -c
-```
 
 Grave no pendrive, trocando `/dev/sdX` pelo dispositivo certo (veja com `lsblk`). **Tudo nele será apagado.**
 
 ```bash
-sudo dd if=agbara-linux-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=agbara-linux-2027.01.02-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 Inicie o computador pelo pendrive e use o instalador da sessão live.
